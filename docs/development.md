@@ -28,6 +28,8 @@ __ctrl__\fast-nuxt-ctrl.bat dev run all
 
 Choose Full or Slim: [runtime-profiles.md](runtime-profiles.md)
 
+`.env.example` sets `ENVIRONMENT=local`. Keep that line in your `.env`: without it the API follows production rules, so there are no API docs or `/private` routes and it refuses to start with the example secrets.
+
 ## Hot reload
 
 - **API:** uvicorn `--reload` on port 8000 (host)
@@ -103,6 +105,8 @@ Set `NUXT_PUBLIC_API_BASE_URL=/api/v1` in `frontend/.env.development` for local 
 ## Private dev routes
 
 When `ENVIRONMENT=local`, FastAPI exposes `/api/v1/private/*` (signup without auth, job ping test). Not available in production.
+
+The API docs (`/docs`, `/sdoc`, the OpenAPI document) are served locally too, and elsewhere only with `EXPOSE_API_DOCS=true`.
 
 ## Nuxt ecosystem
 
